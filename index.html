@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mariela - Portal de Recuerdos</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="floating-particles" id="particles"></div>
+
+    <nav class="glass-nav">
+        <div class="nav-brand">
+            <span class="brand-text">Mariela</span>
+        </div>
+        <div class="nav-links">
+            <a href="#hero" class="nav-link">Inicio</a>
+            <a href="#gifts" class="nav-link">Regalos</a>
+            <a href="#memories" class="nav-link">Recuerdos</a>
+            <a href="/php/logout.php" class="nav-link nav-logout">Cerrar Sesión</a>
+        </div>
+    </nav>
+
+    <main>
+        <section id="hero" class="hero-section">
+            <div class="hero-content glass-card">
+                <div class="hero-badge">Portal Privado</div>
+                <h1 class="hero-title">Mi vida</h1>
+                <p class="hero-subtitle">Un universo de recuerdos<br>hechos para ti</p>
+                <div class="hero-line"></div>
+            </div>
+        </section>
+
+        <section id="countdown" class="countdown-section">
+            <div class="section-header">
+                <h2 class="section-title">Próximamente Disponible</h2>
+                <p class="section-desc">Un nuevo regalo está por desbloquearse</p>
+            </div>
+            <div class="countdown-container glass-card">
+                <div class="countdown-teaser">
+                    <div class="lock-icon">🔒</div>
+                    <h3 class="gift-name">Regalo Especial</h3>
+                </div>
+                <div class="countdown-timer" id="mainCountdown">
+                    <div class="time-block">
+                        <span class="time-value" id="days">00</span>
+                        <span class="time-label">Días</span>
+                    </div>
+                    <div class="time-separator">:</div>
+                    <div class="time-block">
+                        <span class="time-value" id="hours">00</span>
+                        <span class="time-label">Horas</span>
+                    </div>
+                    <div class="time-separator">:</div>
+                    <div class="time-block">
+                        <span class="time-value" id="minutes">00</span>
+                        <span class="time-label">Min</span>
+                    </div>
+                    <div class="time-separator">:</div>
+                    <div class="time-block">
+                        <span class="time-value" id="seconds">00</span>
+                        <span class="time-label">Seg</span>
+                    </div>
+                </div>
+                <div class="unlock-date" id="unlockDate"></div>
+            </div>
+        </section>
+
+        <section id="gifts" class="gifts-section">
+            <div class="section-header">
+                <h2 class="section-title">Regalos Disponibles</h2>
+                <p class="section-desc">Explora lo que ya está listo para ti</p>
+            </div>
+            <div class="bento-grid">
+                <a href="/modules/20-rosas/index.html" class="gift-card glass-card">
+                    <div class="card-icon"><img class="card-img" src="img/log.jpeg" alt="20 Rosas"></div>
+                    <h3 class="card-title">20 Rosas de Abril</h3>
+                    <p class="card-desc">Un jardín digital eterno</p>
+                    <div class="card-badge available">Disponible</div>
+                </a>
+                <a href="/modules/eythan-ia/" class="gift-card glass-card">
+                    <div class="card-icon"><img class="card-img" src="img/ia.png" alt="AI Personalizada"></div>
+                    <h3 class="card-title">AI Personalizada</h3>
+                    <p class="card-desc">Eythan AI save mucho de nuestra historia.</p>
+                    <div class="card-badge available">Disponible</div>
+                </a>
+                <a href="/modules/san-valentin/index.html" class="gift-card glass-card">
+                    <div class="card-icon"><img class="card-img" src="modules/san-valentin/img/1.jpeg" alt="San Valentín"></div>
+                    <h3 class="card-title">San Valentín</h3>
+                    <p class="card-desc">Un regalo especial</p>
+                    <div class="card-badge available">Disponible</div>
+                </a>
+            </div>
+        </section>
+
+        <section id="memories" class="memories-section">
+            <div class="section-header">
+                <h2 class="section-title">Recuerdos Futuros</h2>
+                <p class="section-desc">Lo que el tiempo guarda para ti</p>
+            </div>
+            <div class="memories-grid">
+                <div class="memory-card glass-card locked">
+                    <div class="lock-overlay">
+                        <span class="lock-icon">🔒</span>
+                        <span class="lock-text">Próximamente</span>
+                    </div>
+                    <div class="card-icon">📸</div>
+                    <h3 class="card-title">Galería de Fotos</h3>
+                    <div class="memory-countdown" data-unlock="2026-06-15"></div>
+                </div>
+                <div class="memory-card glass-card locked">
+                    <div class="lock-overlay">
+                        <span class="lock-icon">🔒</span>
+                        <span class="lock-text">Próximamente</span>
+                    </div>
+                    <div class="card-icon">🎵</div>
+                    <h3 class="card-title">Playlist Exclusiva</h3>
+                    <div class="memory-countdown" data-unlock="2026-07-20"></div>
+                </div>
+                <div class="memory-card glass-card locked">
+                    <div class="lock-overlay">
+                        <span class="lock-icon">🔒</span>
+                        <span class="lock-text">Próximamente</span>
+                    </div>
+                    <div class="card-icon">💌</div>
+                    <h3 class="card-title">Carta Digital</h3>
+                    <div class="memory-countdown" data-unlock="2026-08-10"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="glass-footer">
+        <p>Mi vida &copy; 2026 — Hecho con amor</p>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/countdown.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

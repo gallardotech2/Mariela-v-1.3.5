@@ -1,0 +1,262 @@
+.hero-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 80px);
+    padding-top: 0;
+}
+
+.hero-content {
+    text-align: center;
+    padding: 60px 40px;
+    max-width: 600px;
+    width: 100%;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 8px 20px;
+    background: rgba(248, 165, 194, 0.2);
+    border: 1px solid rgba(248, 165, 194, 0.3);
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    letter-spacing: 8px;
+    margin-bottom: 16px;
+    line-height: 1.1;
+}
+
+.hero-subtitle {
+    font-size: 18px;
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 32px;
+    font-weight: 300;
+}
+
+.hero-line {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    margin: 0 auto;
+    border-radius: 2px;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--text);
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.section-desc {
+    font-size: 16px;
+    color: var(--text-light);
+    font-weight: 300;
+}
+
+.countdown-container {
+    padding: 40px;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.countdown-teaser {
+    margin-bottom: 32px;
+}
+
+.lock-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.gift-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--text);
+}
+
+.countdown-timer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.time-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 70px;
+}
+
+.time-value {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+}
+
+.time-label {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.time-separator {
+    font-size: 32px;
+    color: var(--primary-light);
+    font-weight: 300;
+    margin-bottom: 20px;
+}
+
+.unlock-date {
+    font-size: 14px;
+    color: var(--text-light);
+    font-weight: 400;
+}
+
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.gift-card {
+    padding: 32px 24px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+}
+
+.card-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.card-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 16px;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+}
+
+.card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--text);
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.card-desc {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 16px;
+}
+
+.card-badge {
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.card-badge.available {
+    background: rgba(248, 165, 194, 0.2);
+    color: var(--primary-dark);
+    border: 1px solid rgba(248, 165, 194, 0.3);
+}
+
+.memories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+}
+
+.memory-card {
+    padding: 32px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.memory-card.locked {
+    opacity: 0.7;
+}
+
+.lock-overlay {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+    font-size: 12px;
+}
+
+.lock-text {
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.memory-countdown {
+    font-size: 12px;
+    color: var(--primary-dark);
+    margin-top: 12px;
+    font-weight: 500;
+}
+
+.glass-footer {
+    text-align: center;
+    padding: 32px 24px;
+    margin-top: 60px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.nav-logout {
+    color: var(--primary-dark) !important;
+    font-weight: 600 !important;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+.nav-logout:hover {
+    opacity: 1;
+}

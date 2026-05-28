@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti, mi amor ❤️</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            min-height: 100vh; 
+            color: #fff; 
+            text-align: center; 
+            overflow-x: hidden; 
+            position: relative; 
+        }
+        .video-fondo { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: -2; 
+        }
+        .video-fondo iframe { 
+            position: absolute; top: 50%; left: 50%; min-width: 100%; min-height: 100%; 
+            width: auto; height: auto; transform: translate(-50%, -50%); pointer-events: none; 
+        }
+        .overlay { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: -1; 
+        }
+        .corazones { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+        .corazon { 
+            position: absolute; font-size: 40px; color: rgba(255,105,180,0.85); 
+            animation: flotar linear infinite; user-select: none; 
+        }
+        @keyframes flotar { 
+            0% { transform: translateY(120vh) rotate(0deg); opacity: 1; } 
+            100% { transform: translateY(-250px) rotate(1080deg); opacity: 0; } 
+        }
+        .contenido { 
+            position: relative; z-index: 1; max-width: 800px; margin: 50px auto; padding: 40px 25px; 
+            background: rgba(255,255,255,0.12); backdrop-filter: blur(10px); border-radius: 30px; 
+            border: 1px solid rgba(255,255,255,0.25); box-shadow: 0 20px 60px rgba(0,0,0,0.5); 
+        }
+        h1 { font-size: clamp(2.8rem, 10vw, 5rem); color: #ff69b4; margin-bottom: 30px; text-shadow: 4px 4px 15px #000; }
+        p { font-size: clamp(1.3rem, 5vw, 1.9rem); line-height: 1.8; margin: 25px 0; text-shadow: 2px 2px 8px #000; }
+        .firma { font-size: 2.4rem; color: #ff1493; margin-top: 60px; font-style: italic; text-shadow: 3px 3px 12px #000; }
+        img { max-width: 100%; border-radius: 25px; margin: 40px 0; box-shadow: 0 15px 40px rgba(0,0,0,0.6); }
+        .autoplay-msg {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+            background: rgba(255,105,180,0.8); color: white; padding: 12px 25px;
+            border-radius: 30px; font-size: 1.1rem; z-index: 10; box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            opacity: 0; transition: opacity 0.5s; pointer-events: none;
+        }
+        .autoplay-msg.show { opacity: 1; }
+        @media (max-width: 480px) {
+            .contenido { margin: 30px 15px; padding: 35px 20px; }
+            h1 { font-size: 3.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="video-fondo">
+        <iframe id="videoFondo" 
+            src="https://www.youtube.com/embed/4NOMFBRfaT0?autoplay=1&mute=0&loop=1&playlist=4NOMFBRfaT0&start=58&controls=0&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&enablejsapi=1&playsinline=1" 
+            frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+
+    <div class="overlay"></div>
+    <div class="corazones" id="corazones"></div>
+
+    <div class="autoplay-msg" id="autoplayMsg">Toca la pantalla para escuchar la canción completa 💕</div>
+
+    <div class="contenido">
+        <h1>¡Síuu, mi amor! 🥰💖</h1>
+        <p>Desde el momento en que te vi, supe que mi corazón ya tenía dueña, eres esa sonrisa que me alegra los días malos, esa voz que me calma cuando todo se pone loco, y la persona con la que sueño despierto todos los días.</p>
+        
+        <p>Gracias por tanto, por tu apoyo incondicional y por estar siempre a mi lado. Solo tú y yo sabemos lo difícil que fue todo lo que pasamos para llegar hasta este punto, mi amor, pero hoy solo quiero seguir luchando contigo como el equipo extraordinario que somos.❤️</p>
+        
+        <p>Quiero ser tu compañero en las aventuras, en los abrazos largos, en las madrugadas hablando de todo y chismeando., Quiero hacerte feliz cada día, como tú me haces feliz a mí sin siquiera intentarlo.</p>
+        
+        <p>¿Sabes qué? Eres mi persona favorita en todo el universo. Y ahora que aceptaste ser mi San Valentín, prometo cuidarte, mimarte y amarte con todo lo que tengo. 💕</p>
+        <div class="firma">Atte,<br> Sr. Gallardo 😘❤️</div>
+    </div>
+
+    <script>
+        // Corazones flotantes
+        function crearCorazon() {
+            const corazon = document.createElement("div");
+            corazon.className = "corazon";
+            corazon.innerText = ["❤️","💖","💕","🫶","💗","💞"][Math.floor(Math.random()*6)];
+            corazon.style.left = Math.random()*100 + "vw";
+            corazon.style.animationDuration = (Math.random()*10 + 12) + "s";
+            corazon.style.animationDelay = Math.random()*8 + "s";
+            document.getElementById("corazones").appendChild(corazon);
+            setTimeout(() => corazon.remove(), 25000);
+        }
+        setInterval(crearCorazon, 400);
+
+        // Control del video y sonido
+        const videoIframe = document.getElementById('videoFondo');
+        const msg = document.getElementById('autoplayMsg');
+
+        function playAndUnmute() {
+            if (videoIframe.contentWindow) {
+                try {
+                    videoIframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":[]}', '*');
+                    videoIframe.contentWindow.postMessage('{"event":"command","func":"unMute","args":[]}', '*');
+                } catch(e) {}
+            }
+        }
+
+        // Intentar reproducir con sonido al cargar
+        window.addEventListener('load', () => {
+            playAndUnmute();
+            // Mostrar mensaje si probablemente está bloqueado
+            setTimeout(() => {
+                if (document.hidden === false) msg.classList.add('show');
+            }, 3000);
+        });
+
+        // Activar sonido en cualquier interacción (clic, touch, scroll, mouse move)
+        const activarSonido = () => {
+            playAndUnmute();
+            msg.classList.remove('show'); // quitar mensaje
+            // Remover listeners para no repetir
+            ['click', 'touchstart', 'mousemove', 'scroll'].forEach(evt => 
+                document.removeEventListener(evt, activarSonido, {once: true})
+            );
+        };
+
+        ['click', 'touchstart', 'mousemove', 'scroll'].forEach(evt => 
+            document.addEventListener(evt, activarSonido, {once: true, passive: true})
+        );
+    </script>
+
+</body>
+</html>
